@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Duels — Penguin Card Duels</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐧%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+<div id="sea" aria-hidden="true">
+  <div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div>
+  <div class="stars"></div>
+</div>
+
+<main id="app">
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="screen-title" class="screen active">
+    <div class="title-card">
+      <div class="title-penguin" id="title-penguin"></div>
+      <p class="eyebrow">A PENGUIN CARD DUEL ON THE OPEN SEA</p>
+      <h1>TIDEBOUND<br><span>DUELS</span></h1>
+      <p class="tagline">Pick a card. Your rival picks one too.<br>Both flip at once — the stronger tide wins.</p>
+      <div class="suit-legend" id="suit-legend"></div>
+      <button id="btn-start" class="big-btn">⚔&nbsp; Start the Duel</button>
+      <div class="howto">
+        <div><b>1 · Choose</b><span>Click a card or press 1–5. Cost is paid in Grit ◆.</span></div>
+        <div><b>2 · Reveal</b><span>Both cards flip together. Suit advantage adds +2 power.</span></div>
+        <div><b>3 · Chain</b><span>Repeat a suit to build a Tide Chain for bonus power.</span></div>
+        <div><b>4 · Win</b><span>Empty their Life ♥ or fill your Bounty ★ first.</span></div>
+      </div>
+      <div class="ladder" id="ladder"></div>
+      <p class="keys">Keyboard: 1–5 play card · Space confirm · M mute · Esc title</p>
+    </div>
+  </section>
+
+  <!-- ============ DUEL TABLE ============ -->
+  <section id="screen-duel" class="screen">
+    <header id="hud">
+      <div class="hud-side enemy">
+        <div class="avatar" id="enemy-avatar"></div>
+        <div class="hud-meta">
+          <div class="hud-name" id="enemy-name">Captain Brine</div>
+          <div class="life-bar"><div class="life-fill enemy-fill" id="enemy-life-fill"></div><span id="enemy-life-text">20 ♥</span></div>
+          <div class="bounty" id="enemy-bounty"></div>
+        </div>
+        <div class="intent" id="enemy-intent" title="Rival intent"></div>
+      </div>
+      <div class="hud-center">
+        <div id="duel-label">DUEL 1 / 3</div>
+        <div id="round-label">Round 1</div>
+        <div id="chain-meter"></div>
+      </div>
+      <div class="hud-side player">
+        <div class="intent grit-box" id="grit-box"></div>
+        <div class="hud-meta right">
+          <div class="hud-name">You · Sailor Penguin</div>
+          <div class="life-bar"><div class="life-fill player-fill" id="player-life-fill"></div><span id="player-life-text">20 ♥</span></div>
+          <div class="bounty" id="player-bounty"></div>
+        </div>
+        <div class="avatar" id="player-avatar"></div>
+      </div>
+    </header>
+
+    <div id="table">
+      <div id="enemy-hand" class="hand enemy-hand"></div>
+      <div id="arena">
+        <div class="arena-slot" id="slot-enemy"><div class="slot-label">RIVAL</div></div>
+        <div id="vs-badge">VS</div>
+        <div class="arena-slot" id="slot-player"><div class="slot-label">YOU</div></div>
+        <div id="banner"></div>
+        <div id="floaters"></div>
+      </div>
+      <div id="message">Choose a card to play.</div>
+      <div id="player-hand" class="hand player-hand"></div>
+      <div id="hand-hint">Click a card — or press 1–5 — to play it face-down. Your rival commits at the same time.</div>
+    </div>
+  </section>
+
+  <!-- ============ WIN / LOSS SCREEN ============ -->
+  <section id="screen-end" class="screen">
+    <div class="end-card" id="end-card">
+      <div class="title-penguin small" id="end-penguin"></div>
+      <p class="eyebrow" id="end-eyebrow">DUEL WON</p>
+      <h2 id="end-title">Victory at Sea!</h2>
+      <p class="tagline" id="end-text"></p>
+      <div class="end-stats" id="end-stats"></div>
+      <button id="btn-next" class="big-btn">Next Duel →</button>
+      <button id="btn-again" class="ghost-btn">Back to Title (Esc)</button>
+    </div>
+    <canvas id="confetti"></canvas>
+  </section>
+</main>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
